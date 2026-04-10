@@ -26,16 +26,9 @@ public class Main {
             sc.close();
         }
 
-        StringBuilder nameBuilder = new StringBuilder();
+        // String.join handles everything cleanly
+        String result = String.join(", ", names);
 
-        // Enhanced for loop (no condition inside)
-        for (String name : names) {
-            nameBuilder.append(name).append(", ");
-        }
-
-        // Remove trailing ", "
-        String finalNames = nameBuilder.substring(0, nameBuilder.length() - 2);
-
-        System.out.println("Hello, " + finalNames + "!");
+        System.out.println("Hello, " + result + "!");
     }
 }
