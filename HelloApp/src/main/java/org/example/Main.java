@@ -1,21 +1,32 @@
 package org.example;
-
 import java.util.Scanner;
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        String[] names;
 
-        System.out.print("Enter your name: ");
-        String name = sc.nextLine();
+        if (args.length > 0) {
+            // Use command-line arguments
+            names = args;
+        } else {
+            // Take user input
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter names (space-separated): ");
+            String input = sc.nextLine().trim();
 
-        // Handle empty input
-        if (name.trim().isEmpty()) {
-            name = "World";
+            if (input.isEmpty()) {
+                System.out.println("Hello, World!");
+                sc.close();
+                return;
+            }
+
+            names = input.split("\\s+"); // split by spaces
+            sc.close();
         }
 
-        System.out.println("Hello, " + name + "!");
-
-        sc.close();
+        String joinedNames = String.join(", ", names);
+        System.out.println("Hello, " + joinedNames + "!");
     }
 }
