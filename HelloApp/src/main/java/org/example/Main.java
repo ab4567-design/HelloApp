@@ -5,6 +5,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
+        StringBuilder namesBuilder = new StringBuilder();
         String[] names;
 
         if (args.length > 0) {
@@ -22,11 +23,21 @@ public class Main {
                 return;
             }
 
-            names = input.split("\\s+"); // split by spaces
+            names = input.split("\\s+");
             sc.close();
         }
 
-        String joinedNames = String.join(", ", names);
-        System.out.println("Hello, " + joinedNames + "!");
+        // Enhanced for loop
+        int count = 0;
+        for (String name : names) {
+            namesBuilder.append(name);
+            count++;
+
+            if (count < names.length) {
+                namesBuilder.append(", ");
+            }
+        }
+
+        System.out.println("Hello, " + namesBuilder + "!");
     }
 }
