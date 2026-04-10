@@ -5,7 +5,6 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-        StringBuilder namesBuilder = new StringBuilder();
         String[] names;
 
         if (args.length > 0) {
@@ -27,17 +26,16 @@ public class Main {
             sc.close();
         }
 
-        // Enhanced for loop
-        int count = 0;
-        for (String name : names) {
-            namesBuilder.append(name);
-            count++;
+        StringBuilder nameBuilder = new StringBuilder();
 
-            if (count < names.length) {
-                namesBuilder.append(", ");
-            }
+        // Enhanced for loop (no condition inside)
+        for (String name : names) {
+            nameBuilder.append(name).append(", ");
         }
 
-        System.out.println("Hello, " + namesBuilder + "!");
+        // Remove trailing ", "
+        String finalNames = nameBuilder.substring(0, nameBuilder.length() - 2);
+
+        System.out.println("Hello, " + finalNames + "!");
     }
 }
